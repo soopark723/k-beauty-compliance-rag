@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+data/*.db
+data/interim/*
+!data/interim/.gitkeep
+# Raw regulation files: keep SOURCES.md, decide yourself whether to commit the files
+data/raw/kr/*
+data/raw/eu/*
+!data/raw/kr/.gitkeep
+!data/raw/eu/.gitkeep

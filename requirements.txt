@@ -1,0 +1,16 @@
+pandas>=2.2
+openpyxl>=3.1          # reading .xlsx exports
+lxml>=5.0              # pandas.read_html for HWP->HTML output
+pdfplumber>=0.11       # tables from digital PDFs
+rapidfuzz>=3.9         # fuzzy INCI name matching
+SQLAlchemy>=2.0
+psycopg[binary]>=3.2   # PostgreSQL driver
+python-dotenv>=1.0
+pyhwp>=0.1b15          # hwp5html / hwp5txt for .hwp (HWP v5) files
+six                    # pyhwp needs it but does not install it
+pytest>=8.0
+
+# Week 2 (not needed for Days 1-5)
+# qdrant-client>=1.12
+# openai>=1.50
+# streamlit>=1.40

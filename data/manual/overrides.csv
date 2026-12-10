@@ -1,0 +1,6 @@
+# Manual fixes for Korean names the parser can't identify. One row per Korean name.
+# Look names up in the KCIA 성분사전 (kcia.or.kr/cid) and copy the INCI name and CAS number.
+# name_original must match the parsed name exactly (copy it from data/interim/unmatched.csv).
+# The 테스티움 row is for the synthetic sample data: delete it when you switch to real data.
+name_original,inci_name,cas_no,note
+테스티움,TESTIUM,9100-05-4,sample data only
