@@ -36,6 +36,7 @@ regulation_entries = Table(
     Column("name_original", Text, nullable=False),
     Column("inci_name", Text, index=True),
     Column("cas_no", Text, index=True),
+    Column("substances", Text),
     Column("max_conc_pct", Float),
     Column("product_scope", Text),
     Column("conditions", Text),

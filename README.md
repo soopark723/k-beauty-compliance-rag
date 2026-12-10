@@ -39,8 +39,8 @@ No Docker yet? Set `DATABASE_URL=sqlite:///data/compliance.db` in `.env`. Everyt
 **Try the whole pipeline on the sample data** so you know what "working" looks like:
 
 ```bash
-python -m src.parse_kr --input "data/sample/kr/sample_별표2.html" --annex 2 --version v2-current
-python -m src.parse_kr --input "data/sample/kr/sample_별표1.txt"  --annex 1 --version v2-current
+python -m src.parse_kr --input "data/sample/kr/sample_annex2.html" --annex 2 --version v2-current
+python -m src.parse_kr --input "data/sample/kr/sample_annex1.txt"  --annex 1 --version v2-current
 python -m src.parse_eu --input data/sample/eu/sample_annex_III.csv --annex III
 python -m src.parse_eu --input data/sample/eu/sample_annex_II.csv  --annex II
 python -m src.normalize

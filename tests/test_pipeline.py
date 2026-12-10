@@ -94,3 +94,36 @@ def test_load_is_idempotent(pipeline):
     with get_engine(db).connect() as conn:
         n = conn.execute(text("SELECT COUNT(*) FROM regulation_entries")).scalar()
     assert n == len(pd.read_csv(interim / "entries.csv"))
+
+
+# ---------- HWPX (what law.go.kr actually serves, even when named .hwp) ----------
+def _parse_sample(tmp_path, name, annex):
+    parse_kr.main(["--input", str(SAMPLE / "kr" / name), "--annex", annex,
+                   "--version", "t", "--out-dir", str(tmp_path)])
+    return pd.read_csv(tmp_path / f"parsed_KR_t_A{annex}.csv", keep_default_na=False)
+
+
+def test_hwpx_annex2_real_layout(tmp_path):
+    df = _parse_sample(tmp_path, "sample_annex2_hwpx.hwp", "2")
+    by = df.set_index("inci_name")
+    ex = by.loc["EXAMPLIUM ACID"]
+    assert ex["category"] == "보존제 성분"
+    assert ex["cas_no"] == "9100-01-0;9100-06-5"            # continuation row's CAS joined
+    assert ex["substances"] == "엑삼플리움애씨드; 소듐엑삼플리움"
+    assert ex["conditions"] == "영유아용 제품류에는 사용금지"
+    assert ex["max_conc_pct"] == 0.5
+    demonol = df[df["inci_name"] == "DEMONOL"].sort_values("max_conc_pct")
+    assert list(demonol["max_conc_pct"]) == [0.2, 1.0]        # second limit came from a continuation row
+    assert by.loc["SAMPLEX GLYCOL", "category"] == "기타 성분"  # heading after a footnote block
+    assert len(df) == 4                                        # footnotes are not ingredients
+
+
+def test_hwpx_annex1_real_layout(tmp_path):
+    df = _parse_sample(tmp_path, "sample_annex1_hwpx.hwp", "1")
+    assert list(df["name_original"]) == ["픽티본 (Fictivone)", "엑삼플리움 및 그 염류", "노아이디움"]
+    assert list(df["cas_no"]) == ["9100-04-3", "9100-01-0;9100-06-5", ""]
+    assert list(df["substances"]) == ["", "엑삼플리움; 소듐엑삼플리움", ""]
+
+def test_spaced_out_heading():
+    assert parse_kr._section(["* 기 타"]) == "기타"
+    assert parse_kr._section(["* 보존제 성분"]) == "보존제 성분"  # real spaces stay

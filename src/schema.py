@@ -13,6 +13,7 @@ COLUMNS = [
     "name_original",   # exactly as written in the source
     "inci_name",       # English INCI name, upper case
     "cas_no",          # one or more, ';'-separated, checksum-valid
+    "substances",      # specific chemicals the entry covers (KR 화학물질명), ';'-separated
     "max_conc_pct",    # float or empty
     "product_scope",   # rinse-off, leave-on, ... (free text)
     "conditions",      # everything else, kept whole
